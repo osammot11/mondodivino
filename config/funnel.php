@@ -13,10 +13,18 @@ return [
         'HVCO_PROFILE_CONSENT_TEXT',
         'I agree that MondoDiVino may use these answers to prepare my consultation and contact me about it. I have read the Privacy Policy.'
     ),
+    'phone_consent_text' => env(
+        'HVCO_PHONE_CONSENT_TEXT',
+        'Yes, Luca and the MondoDiVino team may call or text me at this number about my guide and private session. Not required to get the guide. Msg & data rates may apply. Reply STOP to opt out.'
+    ),
     'sms_consent_text' => env(
         'HVCO_SMS_CONSENT_TEXT',
-        'I agree to receive optional text messages from MondoDiVino. Message and data rates may apply. Reply STOP to opt out.'
+        'Luca and the MondoDiVino team may call or text me about my private session. Msg & data rates may apply. Reply STOP to opt out.'
     ),
+    // Private call-outcome page for Luca: /team/calls/{FUNNEL_TEAM_KEY}. Use a long random value (32+ chars).
+    'team_key' => env('FUNNEL_TEAM_KEY'),
+    // Default currency for offer and purchase values sent to Meta and Brevo.
+    'purchase_currency' => strtoupper((string) env('FUNNEL_PURCHASE_CURRENCY', 'EUR')),
     'serviceable_states' => array_values(array_filter(array_map('trim', explode(',', (string) env('HVCO_SERVICEABLE_STATES', ''))))),
     'minimum_set_budget' => env('HVCO_MINIMUM_SET_BUDGET'),
     'states' => [

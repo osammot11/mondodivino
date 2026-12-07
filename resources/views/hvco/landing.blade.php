@@ -78,6 +78,11 @@
                     </label>
                     @error('consent')<p class="error">Please confirm your consent to receive the guide.</p>@enderror
 
+                    <label class="consent consent--optional" for="phone_consent">
+                        <input id="phone_consent" name="phone_consent" type="checkbox" value="1" @checked(old('phone_consent'))>
+                        <span>{{ $phoneConsentText }}</span>
+                    </label>
+
                     <button type="submit" class="optin-btn optin-btn--submit" data-optin-submit>SEND ME THE FREE GUIDE <span aria-hidden="true">→</span></button>
                 </div>
             </div>
@@ -107,7 +112,7 @@
 </section>
 
 <section class="authority">
-    <div class="authority-mark" aria-hidden="true">PF</div>
+    <img class="authority-photo" src="{{ asset('images/luca-gradi.jpg') }}" alt="Luca Gradi checking the grapes in a vineyard" width="1200" height="644" loading="lazy">
     <div>
         <p class="eyebrow">THE "MIDDLE OF THE TABLE" FILTER</p>
         <h2>Selected by Luca Gradi, Founder &amp; Sommelier at MondoDiVino</h2>

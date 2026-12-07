@@ -30,6 +30,7 @@ class StoreHvcoLeadRequest extends FormRequest
             'phone' => ['required', 'string', 'max:30'],
             'zip' => [Rule::excludeIf(! config('funnel.collect_zip')), 'nullable', 'string', 'max:20'],
             'consent' => ['accepted'],
+            'phone_consent' => ['nullable', 'boolean'],
             'website' => ['nullable', 'max:0'],
             'utm_source' => ['nullable', 'string', 'max:255'],
             'utm_medium' => ['nullable', 'string', 'max:255'],

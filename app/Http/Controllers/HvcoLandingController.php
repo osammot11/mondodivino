@@ -34,6 +34,7 @@ class HvcoLandingController extends Controller
             'variant' => config('funnel.landing_variant'),
             'collectZip' => config('funnel.collect_zip'),
             'consentText' => config('funnel.consent_text'),
+            'phoneConsentText' => config('funnel.phone_consent_text'),
             'guideMockup' => config('funnel.guide_mockup'),
             'tracking' => Arr::whereNotNull(Arr::only($request->query(), self::UTM_FIELDS)),
             'referrer' => $request->headers->get('referer'),
@@ -54,6 +55,10 @@ class HvcoLandingController extends Controller
                 [
                     'first_name' => $data['first_name'],
                     'phone' => $data['phone'] ?? null,
+                    ...(! empty($data['phone_consent']) ? [
+                        'phone_contact_consented_at' => $existingLead?->phone_contact_consented_at ?? now(),
+                        'phone_contact_consent_text' => config('funnel.phone_consent_text'),
+                    ] : []),
                     'zip' => $data['zip'] ?? null,
                     ...Arr::only($data, self::UTM_FIELDS),
                     'referrer' => $data['referrer'] ?? null,

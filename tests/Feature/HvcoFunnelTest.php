@@ -53,6 +53,22 @@ class HvcoFunnelTest extends TestCase
         $this->assertDatabaseHas('funnel_events', ['name' => 'landing_view', 'landing_variant' => 'main']);
     }
 
+    public function test_phone_contact_consent_is_optional_and_recorded_when_given(): void
+    {
+        Queue::fake();
+        $payload = ['first_name' => 'Ava', 'email' => 'ava@example.com', 'phone' => '+1 555-123-4567', 'consent' => '1', 'landing_variant' => 'main'];
+
+        $this->get(route('hvco.landing'))->assertSee('may call or text me at this number');
+
+        $this->post(route('hvco.store'), $payload)->assertRedirect();
+        $this->assertFalse(HvcoLead::sole()->hasPhoneContactConsent());
+
+        $this->post(route('hvco.store'), [...$payload, 'phone_consent' => '1'])->assertRedirect();
+        $lead = HvcoLead::sole();
+        $this->assertTrue($lead->hasPhoneContactConsent());
+        $this->assertStringContainsString('Reply STOP', $lead->phone_contact_consent_text);
+    }
+
     public function test_valid_submit_normalizes_and_persists_lead_dispatches_jobs_and_redirects(): void
     {
         Queue::fake();

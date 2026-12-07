@@ -142,3 +142,11 @@ h2 { font-size:clamp(2rem,3.5vw,3.5rem); }
 }
 .session-link { max-width:720px; margin:auto; }.session-link__form { display:grid; gap:.6rem; max-width:560px; margin:2rem auto; padding:1.25rem; text-align:left; background:#fff; border:1px solid #e3dccd; border-radius:10px; }.session-link__form label[for=email] { font-weight:700; }.session-link__form input[type=email] { width:100%; min-height:48px; padding:.75rem .9rem; border:1px solid #a9aaa3; border-radius:6px; font:inherit; }
 @media (max-width:600px) { .session-link__form .optin-input-row { flex-direction:column; align-items:stretch; } }
+
+/* Luca photo (replaces the planned videos) */
+.authority-photo { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:56% 30%; border-radius:50%; border:1px solid #bcae94; }
+.luca-intro { display:grid; gap:1.25rem; align-content:start; }
+.luca-photo { display:block; width:100%; height:auto; border-radius:6px; }
+.session-walkthrough { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:2rem; align-items:center; max-width:1040px; margin:3rem auto 4rem; text-align:left; }
+.session-walkthrough .next-steps { margin:0; }
+@media (max-width:800px) { .authority-photo { width:140px; margin:auto; }.session-walkthrough { grid-template-columns:1fr; } }

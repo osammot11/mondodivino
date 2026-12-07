@@ -56,7 +56,10 @@
 
     <section class="luca-section">
         <p class="eyebrow">MEET LUCA GRADI</p>
-        <h2>Founder &amp; Sommelier, MondoDiVino</h2>
+        <div class="luca-intro">
+            <img class="luca-photo" src="{{ asset('images/luca-gradi.jpg') }}" alt="Luca Gradi checking the grapes in a vineyard" width="1200" height="644" loading="lazy">
+            <h2>Founder &amp; Sommelier, MondoDiVino</h2>
+        </div>
         <div class="luca-copy"><p>Luca took his first sommelier courses in Umbria with the FISAR and AIS delegations and became a sommelier at 22. A year later he opened MONDOdiVINO. By then he was already a serious collector, hunting bottles across Italy in private cellars and restaurants. Today the search continues: small, independent producers and wine artisans, direct from the winery.</p><p>His role in your private session is strictly consultative: analyze your taste preferences, decode what you love, and build a list of six bottles chosen for your palate.</p></div>
     </section>
 
@@ -154,7 +157,7 @@
             <div class="field"><label for="italian_memory">Is there a dinner, memory, person or trip to Italy you would love the selection to evoke? <span>— optional</span></label><textarea id="italian_memory" name="italian_memory" rows="4">{{ $field('italian_memory') }}</textarea>@error('italian_memory')<p class="error">{{ $message }}</p>@enderror</div>
             <div class="field"><label for="additional_notes">Anything else Luca should know before your conversation? <span>— optional</span></label><textarea id="additional_notes" name="additional_notes" rows="4">{{ $field('additional_notes') }}</textarea>@error('additional_notes')<p class="error">{{ $message }}</p>@enderror</div>
             <label class="consent profile-consent"><input name="profile_consent" type="checkbox" value="1" @checked(old('profile_consent'))><span>{{ $profileConsentText }}</span></label>@error('profile_consent')<p class="error">{{ $message }}</p>@enderror
-            <label class="consent profile-consent"><input name="sms_consent" type="checkbox" value="1" @checked(old('sms_consent', $profile->sms_consent))><span>{{ $smsConsentText }} <strong>Optional.</strong></span></label>@error('sms_consent')<p class="error">{{ $message }}</p>@enderror
+            <label class="consent profile-consent"><input name="sms_consent" type="checkbox" value="1" @checked(old('sms_consent', $profile->sms_consent || $lead->phone_contact_consented_at))><span>{{ $smsConsentText }} <strong>Optional.</strong></span></label>@error('sms_consent')<p class="error">{{ $message }}</p>@enderror
             <div class="step-actions"><button type="button" class="text-button" data-back>← BACK</button><button type="submit" class="button submit-profile" data-submit><span data-submit-text>SAVE MY PROFILE &amp; CHOOSE A TIME →</span></button></div>
             <p class="form-microcopy">Next, you'll choose a convenient time for your private session with Luca. Complimentary, with no obligation to purchase.</p>
         </fieldset>

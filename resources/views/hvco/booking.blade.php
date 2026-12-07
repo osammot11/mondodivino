@@ -34,6 +34,18 @@
             @endif
             <p class="booking-support">Can’t find a suitable time? @if($supportEmail)<a href="mailto:{{ $supportEmail }}">Email {{ $supportEmail }}</a> and we’ll help.@else Please contact MondoDiVino support and we’ll help.@endif</p>
         </section>
+        <div class="session-walkthrough">
+            <img class="luca-photo" src="{{ asset('images/luca-gradi.jpg') }}" alt="Luca Gradi checking the grapes in a vineyard" width="1200" height="644" loading="lazy">
+            <div>
+                <p class="eyebrow">WHAT HAPPENS IN YOUR 30 MINUTES</p>
+                <ol class="next-steps">
+                    <li><strong>Before the call:</strong> Luca reads your taste profile, including the bottles you loved and the ones you didn’t.</li>
+                    <li><strong>Your palate:</strong> a few questions to confirm what you enjoy, what you avoid and what the bottles are for.</li>
+                    <li><strong>Your six bottles:</strong> Luca builds the list with you, one bottle from each of six producers, with how to serve and pair each one.</li>
+                    <li><strong>Your choice:</strong> the list is yours to keep. If you want the bottles, Luca can tell you how to get them; there is no obligation.</li>
+                </ol>
+            </div>
+        </div>
     </section>
     <section id="booking-pending" class="booking-state" hidden aria-live="polite">
         <p class="eyebrow">CONFIRMING YOUR SESSION</p><h1>You’re Almost Confirmed, {{ $lead->first_name }}</h1>
