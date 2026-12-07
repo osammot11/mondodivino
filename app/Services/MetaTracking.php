@@ -75,6 +75,7 @@ class MetaTracking
         array $customData = [],
         ?string $sourceUrl = null,
         ?int $eventTime = null,
+        string $actionSource = 'website',
     ): void {
         if (! $this->leadHasConsent($lead)) {
             return;
@@ -88,6 +89,7 @@ class MetaTracking
             sourceUrl: $sourceUrl,
             referrerUrl: null,
             eventTime: $eventTime,
+            actionSource: $actionSource,
         ))->afterCommit();
     }
 

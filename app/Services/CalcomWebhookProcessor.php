@@ -102,7 +102,9 @@ class CalcomWebhookProcessor
                     ->whereIn('status', [BookingStatus::Booked->value, BookingStatus::Rescheduled->value])->exists();
                 $leadStatus = $hasActive ? FunnelStatus::CallBooked : FunnelStatus::TasteProfileComplete;
             }
-            $lead->update(['funnel_status' => $leadStatus]);
+            if (! $lead->funnel_status?->isPostCall()) {
+                $lead->update(['funnel_status' => $leadStatus]);
+            }
 
             FunnelEvent::firstOrCreate(['event_key' => "calcom:{$event->payload_hash}"], [
                 'hvco_lead_id' => $lead->id, 'name' => $eventName,

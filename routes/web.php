@@ -8,6 +8,7 @@ use App\Http\Controllers\MetaConsentController;
 use App\Http\Controllers\MetaPageViewController;
 use App\Http\Controllers\SessionLinkController;
 use App\Http\Controllers\TasteProfileController;
+use App\Http\Controllers\TeamCallsController;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,13 @@ Route::post('/session', [SessionLinkController::class, 'store'])
 Route::get('/private-session/{token}', [BookingController::class, 'show'])->name('booking.show');
 Route::get('/private-session/{token}/status', [BookingController::class, 'status'])
     ->middleware('throttle:30,1')->name('booking.status');
+
+Route::get('/team/calls/{key}', [TeamCallsController::class, 'index'])
+    ->middleware('throttle:30,1')
+    ->name('team.calls.index');
+Route::post('/team/calls/{key}/{booking}', [TeamCallsController::class, 'store'])
+    ->middleware('throttle:30,1')
+    ->name('team.calls.store');
 
 Route::post('/tracking/meta/page-view', MetaPageViewController::class)
     ->middleware('throttle:60,1')

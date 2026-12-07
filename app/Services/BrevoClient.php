@@ -18,6 +18,7 @@ class BrevoClient
         $values = [
             'first_name' => $lead->first_name,
             'phone' => $lead->phone,
+            'phone_contact_consent' => $lead->hasPhoneContactConsent(),
             'zip' => $lead->zip,
             'funnel_status' => $lead->funnel_status->value,
             'utm_source' => $lead->utm_source,
@@ -107,6 +108,8 @@ class BrevoClient
             'set_budget' => $profile->set_budget,
             'desired_timing' => $profile->desired_timing,
             'completed_at' => $profile->completed_at?->toIso8601String(),
+            'mobile_phone' => $profile->mobile_phone,
+            'phone_contact_consent' => $profile->mobile_phone ? (bool) $profile->sms_consent : null,
         ];
         $attributes = [];
 
@@ -166,6 +169,41 @@ class BrevoClient
                 'starts_at_utc' => $booking->starts_at?->utc()->toIso8601String(),
                 'timezone' => $booking->timezone,
             ]),
+        ])->throw();
+    }
+
+    public function syncCallOutcome(Booking $booking, string $eventName, string $eventKey): void
+    {
+        $lead = $booking->lead;
+        $values = [
+            'funnel_status' => $lead->funnel_status->value,
+            'call_outcome' => $booking->outcome?->value,
+            'offer_value' => $booking->offer_value !== null ? (float) $booking->offer_value : null,
+            'purchase_value' => $booking->purchase_value !== null ? (float) $booking->purchase_value : null,
+            'currency' => $booking->currency,
+            'purchased_at' => $booking->purchased_at?->toIso8601String(),
+        ];
+        $attributes = [];
+        foreach (config('services.brevo.outcome_attributes', []) as $property => $brevoAttribute) {
+            if (is_string($brevoAttribute) && $brevoAttribute !== '' && isset($values[$property])) {
+                $attributes[$brevoAttribute] = $values[$property];
+            }
+        }
+
+        $this->request()->post('/contacts', [
+            'email' => $lead->email, 'attributes' => $attributes,
+            'listIds' => [$this->requiredInteger('list_id')], 'updateEnabled' => true,
+        ])->throw();
+        $value = $eventName === 'purchase' ? $values['purchase_value'] : $values['offer_value'];
+        $this->request()->post('/events', [
+            'event_name' => $eventName,
+            'identifiers' => ['email_id' => $lead->email],
+            'event_properties' => array_filter([
+                'event_key' => $eventKey,
+                'call_outcome' => $values['call_outcome'],
+                'value' => $value,
+                'currency' => $value !== null ? $booking->currency : null,
+            ], fn ($v) => $v !== null),
         ])->throw();
     }
 

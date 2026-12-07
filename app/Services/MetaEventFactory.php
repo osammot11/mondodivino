@@ -17,13 +17,14 @@ class MetaEventFactory
         ?string $sourceUrl = null,
         ?string $referrerUrl = null,
         ?int $eventTime = null,
+        string $actionSource = 'website',
     ): array {
         $userData = $this->userData($request, $lead);
         $event = [
             'event_name' => $eventName,
             'event_time' => $eventTime ?? now()->timestamp,
             'event_id' => $eventId,
-            'action_source' => 'website',
+            'action_source' => $actionSource,
             'event_source_url' => $this->sanitizeUrl($sourceUrl ?? $request?->fullUrl()),
             'referrer_url' => $this->sanitizeUrl($referrerUrl ?? $request?->headers->get('referer')),
             'user_data' => $userData,

@@ -9,4 +9,14 @@ enum FunnelStatus: string
     case CallBooked = 'CALL_BOOKED';
     case CallCompleted = 'CALL_COMPLETED';
     case NoShow = 'NO_SHOW';
+    case OfferMade = 'OFFER_MADE';
+    case Customer = 'CUSTOMER';
+
+    /**
+     * Statuses set from the call outcome. Later call webhooks must not demote them.
+     */
+    public function isPostCall(): bool
+    {
+        return in_array($this, [self::OfferMade, self::Customer], true);
+    }
 }

@@ -39,7 +39,7 @@ return [
         'api_key' => env('BREVO_API_KEY'),
         'list_id' => env('BREVO_LIST_ID'),
         'hvco_template_id' => env('BREVO_HVCO_TEMPLATE_ID'),
-        'hvco_guide_url' => env('BREVO_HVCO_GUIDE_URL'),
+        'hvco_guide_url' => env('BREVO_HVCO_GUIDE_URL') ?: (env('APP_URL') ? rtrim((string) env('APP_URL'), '/').'/guide/Italy-Beyond-the-Famous-Labels-MONDOdiVINO.pdf' : null),
         'session_link_template_id' => env('BREVO_SESSION_LINK_TEMPLATE_ID'),
         'webhook_secret' => env('BREVO_WEBHOOK_SECRET'),
         'sender_email' => env('BREVO_SENDER_EMAIL'),
@@ -47,6 +47,8 @@ return [
         'base_url' => env('BREVO_BASE_URL', 'https://api.brevo.com/v3'),
         'attributes' => [
             'first_name' => 'FIRSTNAME',
+            'phone' => 'PHONE',
+            'phone_contact_consent' => 'PHONE_CONTACT_CONSENT',
             'zip' => 'ZIP',
             'funnel_status' => 'FUNNEL_STATUS',
             'utm_source' => 'UTM_SOURCE',
@@ -67,6 +69,8 @@ return [
             'usual_bottle_spend' => 'BOTTLE_SPEND_RANGE',
             'set_budget' => 'SET_BUDGET_RANGE',
             'desired_timing' => 'DESIRED_TIMING',
+            'mobile_phone' => 'PHONE',
+            'phone_contact_consent' => 'PHONE_CONTACT_CONSENT',
             'completed_at' => 'PROFILE_COMPLETED_AT',
         ],
         'booking_attributes' => [
@@ -75,6 +79,14 @@ return [
             'call_start_utc' => 'CALL_START_UTC',
             'call_timezone' => 'CALL_TIMEZONE',
             'calcom_booking_uid' => 'CALCOM_BOOKING_UID',
+        ],
+        'outcome_attributes' => [
+            'funnel_status' => 'FUNNEL_STATUS',
+            'call_outcome' => 'CALL_OUTCOME',
+            'offer_value' => 'OFFER_VALUE',
+            'purchase_value' => 'PURCHASE_VALUE',
+            'currency' => 'PURCHASE_CURRENCY',
+            'purchased_at' => 'PURCHASED_AT',
         ],
     ],
 

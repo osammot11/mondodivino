@@ -68,9 +68,36 @@ After local processing succeeds, `SyncBookingToBrevo` asynchronously upserts the
 
 - `FUNNEL_STATUS`, `BOOKING_STATUS`, `CALL_START_UTC`, `CALL_TIMEZONE`, `CALCOM_BOOKING_UID`.
 
+The opt-in and profile sync also send `PHONE` and `PHONE_CONTACT_CONSENT` (the optional call/text checkbox), so the team can follow up by hand from Brevo.
+
 It then tracks one of `call_booked`, `call_rescheduled`, `call_cancelled`, `call_show`, or `call_no_show`. Event properties contain only an idempotency key, status, UTC start, and timezone—never meeting links, attendee PII, or free-text taste answers. The job retries with backoff and logs only local IDs/event names on final failure.
 
 Create the booking attributes in Brevo before production. Use the `call_booked` event to stop Sequence B and enter Sequence C. Use `call_rescheduled` to refresh all calendar-derived times, `call_cancelled` to stop scheduled reminders and return to the booking path, `call_show` to end Sequence C, and `call_no_show` to enter the C4/C5 recovery branch. Avoid duplicating Cal.com reminders when equivalent provider notifications are enabled.
+
+## Call outcomes and revenue tracking (`offer_made`, `purchase`)
+
+Payment happens outside this app, so Luca records each call's result on a private page:
+
+`https://YOUR_HOST/team/calls/{FUNNEL_TEAM_KEY}`
+
+The key must be at least 24 characters (`openssl rand -hex 20`); without it the page returns 404. Share the link only with Luca and the Local Up team, and rotate the key if it leaks. The page lists calls from the last 60 days plus upcoming ones, with the lead's phone and whether they consented to calls/texts. It loads no tracking scripts and is `noindex`.
+
+For each call Luca picks one outcome:
+
+| Outcome | Lead status | Meta (CAPI) | Brevo event |
+|---|---|---|---|
+| Offerta fatta | `OFFER_MADE` | `OfferMade` (custom), value = offer | `offer_made` |
+| Ha acquistato | `CUSTOMER` | `OfferMade` + `Purchase`, value, currency, `order_id` | `offer_made` + `purchase` |
+| Non interessato | `CALL_COMPLETED` | — | — |
+| Non si è presentato | `NO_SHOW` | — | `call_no_show` (Sequence C recovery) |
+
+Meta events use `action_source = phone_call`, the lead's hashed contact data (never Luca's IP or browser) and deterministic IDs (`offer_{booking}`, `purchase_{booking}`). Each milestone is sent once: correcting an amount later updates the local record and the Brevo attributes but never sends a second Purchase. Events are sent only for leads who accepted Meta measurement. Currency defaults to `FUNNEL_PURCHASE_CURRENCY` (EUR).
+
+Later Cal.com webhooks (for example a late `MEETING_ENDED`) never demote a lead from `OFFER_MADE` or `CUSTOMER`.
+
+**Meta setup:** in Events Manager, create custom conversions on `Purchase` (value-based, for ROAS) and on `OfferMade`, and use `META_TEST_EVENT_CODE` to check the first real events before launch.
+
+**Brevo setup:** create the contact attributes `CALL_OUTCOME`, `OFFER_VALUE`, `PURCHASE_VALUE`, `PURCHASE_CURRENCY`, `PURCHASED_AT`, `PHONE` and `PHONE_CONTACT_CONSENT`. Use the `purchase` event to stop every sales sequence.
 
 ## Existing opt-in and profile settings
 
